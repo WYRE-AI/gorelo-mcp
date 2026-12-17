@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reviewed tool descriptions live in `DESCRIPTION_OVERRIDES` in `scripts/generate-tools.mjs`. Every delete tool says it is destructive. Disabled-tool and 403 error messages are reworded.
 - Credential minting is never exposed: `POST /v1/api-keys` and `DELETE /v1/api-keys/{apiKeyId}` (`gorelo_create_api_key`, `gorelo_delete_api_key`) are excluded by the generator (`EXCLUDED_SENSITIVE`). `gorelo_list_api_keys` is kept; it returns no secret material.
 - Money is read-only by default: `gorelo_create_invoice`, `gorelo_create_payment`, `gorelo_create_item`, `gorelo_update_item` are listed and callable only with `GORELO_ENABLE_BILLING_WRITES=true` (default off), enforced at listing and call time. Time entry create/update are unaffected.
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
 
 ### Added
 - Full Gorelo Public API coverage (WYREAI-518): 112 tools generated at build time from `spec/gorelo-openapi.json` by `scripts/generate-tools.mjs` into the committed `src/generated/tools.ts` (58 read, 36 write, 18 destructive). The 24 existing tool names are unchanged. A single generic executor replaces the hand-written handlers; `npm run generate:check`, a test and CI fail on drift.
