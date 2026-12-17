@@ -7,12 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The HTTP transport no longer exits on a malformed request (WYREAI-741).** The request
+  target was parsed against the client-supplied `Host` header, and a value that does not parse
+  (or a target such as `//`) threw inside the request listener before authentication. The
+  target is now parsed against a fixed base, so `Host` is no longer consulted, and a target
+  that still cannot be parsed gets a `400` JSON response while the server keeps running.
+
 ### Security
+
+- Bump vite to 7.3.8 (via vitest ^3.2.4) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 - HTTP startup rejects an empty or known-placeholder `CONDUIT_S2S_SECRET`. `MCP_ALLOW_INSECURE_DEV=1` is the only bypass, skips `X-Gateway-S2S`, and binds `127.0.0.1` only.
 - `AUTH_MODE=gateway` requires `X-Gorelo-Api-Key` on each `/mcp` request and does not fall back to `GORELO_API_KEY`.
 - `X-Gorelo-Region` accepts only `us` or `au`. Any other value returns 400 and is not sent to a regional API host.
 
 ### Changed
+- **Docker image now runs on Node.js 26 (`node:26-alpine`); Node.js 22 is the minimum.** Node.js 20 reached end of life on 2026-04-30. This releases the Node 26 base image bump merged in #7.
 - Uptime tools are renamed to `gorelo_{list_uptime_checks,get_uptime_check,create_uptime_check,update_uptime_check,delete_uptime_check}`.
 - Reviewed tool descriptions live in `DESCRIPTION_OVERRIDES` in `scripts/generate-tools.mjs`. Every delete tool says it is destructive. Disabled-tool and 403 error messages are reworded.
 - Credential minting is never exposed: `POST /v1/api-keys` and `DELETE /v1/api-keys/{apiKeyId}` (`gorelo_create_api_key`, `gorelo_delete_api_key`) are excluded by the generator (`EXCLUDED_SENSITIVE`). `gorelo_list_api_keys` is kept; it returns no secret material.
