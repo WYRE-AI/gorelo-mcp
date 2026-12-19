@@ -1,6 +1,6 @@
 # Gorelo MCP Server
 
-MCP server for [Gorelo](https://gorelo.io)'s PSA (Professional Services Automation) REST API - every supported operation in the Gorelo Public API (tickets, clients, contacts, assets, billing, projects, documents, alerts, and more) - for AI assistants and the WYRE Conduit gateway. Five operations are permanently excluded: three binary/PDF downloads, plus API-key creation and deletion (see [Exclusions](#exclusions)).
+MCP server for [Gorelo](https://gorelo.io)'s PSA (Professional Services Automation) REST API - every supported operation in the Gorelo Public API (tickets, clients, contacts, assets, billing, projects, documents, alerts, and more) - for AI assistants and the WYRE Conduit gateway. Five operations are permanently excluded: three binary operations—one upload and two PDF downloads—plus API-key creation and deletion (see [Exclusions](#exclusions)).
 
 ## Authentication
 
@@ -231,9 +231,9 @@ Measured as the JSON size of the `tools/list` result (names, descriptions, input
 
 | Configuration | Tools | Bytes |
 |---|---|---|
-| `GORELO_PRESET=readonly` | 58 | 39,720 |
-| default (read + write, no billing writes) | 90 | 87,932 |
-| `GORELO_ENABLE_DESTRUCTIVE=true` + `GORELO_ENABLE_BILLING_WRITES=true` (everything) | 112 | 103,584 |
+| `GORELO_PRESET=readonly` | 58 | 39,688 |
+| default (read + write, no billing writes) | 90 | 87,884 |
+| `GORELO_ENABLE_DESTRUCTIVE=true` + `GORELO_ENABLE_BILLING_WRITES=true` (everything) | 112 | 103,534 |
 
 Use a preset or `GORELO_TOOLS_INCLUDE` to shrink the list for clients with tight context budgets.
 
